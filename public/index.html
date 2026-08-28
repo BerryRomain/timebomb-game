@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Time Bomb — 4 joueurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="felt-vignette"></div>
+
+<!-- ======================= ÉCRAN D'ACCUEIL ======================= -->
+<section id="screen-home" class="screen active">
+  <div class="home-card">
+    <h1 class="brand">TIME<span>BOMB</span></h1>
+    <p class="subtitle">4 joueurs · rôles cachés · un désamorçage nerveux</p>
+
+    <div class="field">
+      <label for="pseudo-input">Ton pseudo</label>
+      <input id="pseudo-input" maxlength="20" placeholder="Sherlock, Moriarty..." autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label>Ton jeton</label>
+      <div id="color-picker" class="color-picker"></div>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-create-room" class="btn btn-primary">Créer un salon</button>
+      <div class="divider"><span>ou</span></div>
+      <div class="join-row">
+        <input id="join-code-input" class="code-input" maxlength="4" inputmode="numeric" placeholder="0000" autocomplete="off" />
+        <button id="btn-join-room" class="btn btn-secondary">Rejoindre</button>
+      </div>
+    </div>
+
+    <p id="home-error" class="error-text"></p>
+  </div>
+</section>
+
+<!-- ======================= LOBBY ======================= -->
+<section id="screen-lobby" class="screen">
+  <div class="lobby-card">
+    <div class="lobby-header">
+      <span class="lobby-label">Code du salon</span>
+      <span id="lobby-code" class="lobby-code">0000</span>
+    </div>
+
+    <div id="lobby-seats" class="lobby-seats"></div>
+
+    <div id="host-settings" class="host-settings hidden">
+      <span>Nombre de Terroristes</span>
+      <div class="segmented" id="terrorist-count-picker">
+        <button data-value="1" class="seg-btn active">1</button>
+        <button data-value="2" class="seg-btn">2</button>
+      </div>
+    </div>
+
+    <button id="btn-start-game" class="btn btn-primary hidden">Lancer la partie</button>
+    <p id="lobby-hint" class="lobby-hint">En attente d'autres joueurs (4 nécessaires)…</p>
+    <button id="btn-leave-lobby" class="btn btn-ghost">Quitter le salon</button>
+  </div>
+</section>
+
+<!-- ======================= PLATEAU DE JEU ======================= -->
+<section id="screen-game" class="screen">
+  <div class="table">
+
+    <header class="table-topbar">
+      <div class="round-pill">Manche <span id="hud-round">1</span>/4</div>
+      <div class="defusal-pill">
+        <span class="scissors">✂</span>
+        <span id="hud-defusal">0</span>/<span id="hud-defusal-total">4</span>
+      </div>
+      <div class="role-pill" id="hud-role">…</div>
+    </header>
+
+    <div class="bomb-zone">
+      <div id="bomb-core" class="bomb-core">
+        <div class="bomb-glow"></div>
+        <div class="bomb-body">💣</div>
+      </div>
+      <div id="turn-indicator" class="turn-indicator">En attente…</div>
+    </div>
+
+    <div id="seats-ring" class="seats-ring"></div>
+
+    <aside class="log-panel">
+      <h3>Journal</h3>
+      <div id="log-list" class="log-list"></div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ======================= FIN DE PARTIE ======================= -->
+<section id="screen-end" class="screen">
+  <div class="end-card">
+    <h2 id="end-title" class="end-title">—</h2>
+    <p id="end-subtitle" class="end-subtitle"></p>
+    <div id="end-roles" class="end-roles"></div>
+    <button id="btn-play-again" class="btn btn-primary hidden">Rejouer</button>
+    <p id="end-wait-hint" class="lobby-hint hidden">En attente que l'hôte relance une partie…</p>
+  </div>
+</section>
+
+<!-- ======================= RÉVÉLATION DE RÔLE ======================= -->
+<div id="role-reveal-overlay" class="role-reveal-overlay hidden">
+  <div class="role-reveal-card">
+    <div class="role-reveal-inner">
+      <div class="role-reveal-face role-reveal-back"></div>
+      <div id="role-reveal-front" class="role-reveal-face role-reveal-front">
+        <span id="role-reveal-icon" class="role-reveal-icon">💣</span>
+        <span id="role-reveal-label" class="role-reveal-label">Terroriste</span>
+        <span id="role-reveal-teammates" class="role-reveal-teammates"></span>
+      </div>
+    </div>
+  </div>
+  <p class="role-reveal-hint">Touche l'écran pour continuer</p>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
